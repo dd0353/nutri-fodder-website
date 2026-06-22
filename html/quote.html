@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Nutri Fodder Enterprises - Quotation</title>
+
+<style>
+
+body{
+    background-color:#f4f7f2;
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+.header{
+    background-color:darkgreen;
+    color:white;
+    padding:20px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.company-text{
+    text-align:left;
+}
+
+.company-text h1{
+
+    font-size:70px;
+
+    margin:0;
+
+    color:transparent;
+
+    -webkit-text-stroke:2px white;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+}
+
+.company-text p{
+    font-size:20px;
+    margin-top:10px;
+}
+
+.header img{
+    width:180px;
+    height:auto;
+}
+
+.quote-box{
+
+    width:900px;
+
+    margin:50px auto;
+
+    background-color:white;
+
+    border:4px solid darkgreen;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0px 0px 15px lightgray;
+}
+
+.quote-box h2{
+
+    color:darkgreen;
+
+    font-size:37px;
+
+    font-weight:800;
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+h3{
+    color:darkgreen;
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+th{
+
+    background-color:darkgreen;
+
+    color:white;
+}
+
+th, td{
+
+    border:1px solid gray;
+
+    padding:12px;
+
+    text-align:center;
+}
+
+input, select{
+
+    width:95%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:1px solid gray;
+
+    font-size:15px;
+}
+
+button{
+
+    background-color:darkgreen;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    display:block;
+
+    margin:auto;
+}
+
+button:hover{
+    background-color:green;
+}
+
+label{
+    font-weight:bold;
+    color:darkgreen;
+}
+
+a{
+    color:darkgreen;
+    font-weight:bold;
+}
+footer{
+
+    margin-top:80px;
+
+    background:linear-gradient(to right,#0b5d1e,#0f7a28);
+
+    color:white;
+
+    text-align:center;
+
+    padding:45px 30px;
+
+    border-top:5px solid #d4af37;
+}
+
+footer h2{
+
+    font-size:36px;
+
+    letter-spacing:2px;
+}
+
+.tagline{
+
+    color:#d8ffd8;
+
+    font-style:italic;
+
+    font-size:18px;
+}
+
+.copyright{
+
+    color:#d8ffd8;
+
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <div class="company-text">
+
+        <h1>Nutri Fodder Enterprises</h1>
+
+        <p>Premium Quality Silage Solutions</p>
+
+    </div>
+
+    <img src="logo.png" alt="Company Logo">
+
+</div>
+
+<div class="quote-box">
+
+<h2>Silage Quotation</h2>
+
+<div style="text-align:right; margin-bottom:20px;">
+
+<a href="LogoutServlet">
+
+<button type="button"
+style="background-color:#b22222;">
+
+Logout
+
+</button>
+
+</a>
+
+</div>
+
+<h3>Plant Locations</h3>
+
+<ul>
+
+<li>
+<a href="https://www.google.com/maps?q=27.0843333,80.2003033&z=17&hl=en"
+target="_blank">
+Bansa Plant
+</a>
+</li>
+
+<li>
+<a href="https://www.google.com/maps?q=27.3088192,80.4371908&z=17&hl=en"
+target="_blank">
+Beniganj Plant
+</a>
+</li>
+
+<li>
+<a href="https://www.google.com/maps?q=26.9884526,81.9125236&z=17&hl=en"
+target="_blank">
+Gonda Plant
+</a>
+</li>
+
+</ul>
+
+<br><br>
+
+
+<h3>Transportation Charges</h3>
+
+<table>
+
+<tr>
+    <th>Vehicle</th>
+    <th>Capacity</th>
+    <th>Charge</th>
+</tr>
+
+<tr>
+    <td>Pickup</td>
+    <td>Up to 3 Ton</td>
+    <td>Rs. 16 / km / quintal</td>
+</tr>
+
+<tr>
+    <td>DCM</td>
+    <td>3-12 Ton</td>
+    <td>Rs. 8.5 / km / quintal</td>
+</tr>
+
+<tr>
+    <td>Truck</td>
+    <td>12-30 Ton</td>
+    <td>Rs. 5.5 / km / quintal</td>
+</tr>
+
+</table>
+
+<br>
+
+<p>
+Customers are welcome to arrange their own transportation if convenient to them.
+</p>
+
+<form action="QuoteServlet" method="post">
+
+<label>Product Type</label>
+<br><br>
+
+<select name="product">
+
+<option value="100 kg Bale">100 kg Bale</option>
+<option value="400 kg Bale">400 kg Bale</option>
+
+</select>
+
+<br><br>
+
+<label>Quantity Required (Ton)</label>
+<br><br>
+
+<select name="quantity"
+        id="quantitySelect"
+        onchange="showCustomBox();">
+
+<option value="3">3 Ton</option>
+<option value="10">10 Ton</option>
+<option value="12">12 Ton</option>
+<option value="25">25 Ton</option>
+<option value="30">30 Ton</option>
+<option value="custom">Custom</option>
+
+</select>
+
+<br><br>
+
+<div id="customBox" style="display:none;">
+
+<label>Custom Quantity (Ton)</label>
+<br><br>
+
+<input type="number" name="custom_quantity">
+
+</div>
+
+<br><br>
+
+<label>Distance From Plant (km)</label>
+<br><br>
+
+<input type="number" name="distance">
+
+<br><br>
+
+<label>Delivery Location</label>
+<br><br>
+
+<input type="text" name="place">
+
+<br><br>
+
+<button type="submit">
+
+Get Quotation
+
+</button>
+
+</form>
+
+</div>
+<footer>
+
+<h2>Nutri Fodder Enterprises</h2>
+
+<p class="tagline">
+Premium Quality Silage Solutions
+</p>
+
+<hr>
+
+<p>
+📍 Uttar Pradesh, India
+</p>
+
+<p>
+📞 +91 8920887494
+</p>
+
+<p>
+✉ nutrifodderenterprises@gmail.com
+</p>
+
+<br>
+
+<p class="copyright">
+© 2026 Nutri Fodder Enterprises. All Rights Reserved.
+</p>
+
+</footer>
+<script>
+
+function showCustomBox()
+{
+    let quantity = document.getElementById("quantitySelect").value;
+    let customBox = document.getElementById("customBox");
+
+    if(quantity === "custom")
+    {
+        customBox.style.display = "block";
+    }
+    else
+    {
+        customBox.style.display = "none";
+    }
+}
+
+window.onload = showCustomBox;
+
+</script>
+</body>
+</html>
+
